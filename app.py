@@ -38,7 +38,7 @@ app.register_blueprint(admin_bp)
 app.register_blueprint(user_bp)
 app.register_blueprint(almacen_bp, url_prefix='/almacen')
 app.register_blueprint(impresion_bp, url_prefix='/impresion')
-app.register_blueprint(impresion_bp, url_prefix='/impresion')
+
 
 
 @app.before_request
@@ -77,6 +77,8 @@ def impresion():
 from flask import request, render_template
 import urllib.parse
 
+import utils.transport
+import utils.session
 @app.route('/editor')
 def editor():
     file_path = request.args.get('file')
